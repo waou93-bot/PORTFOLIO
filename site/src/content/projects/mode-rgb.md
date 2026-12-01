@@ -6,32 +6,34 @@ brandUsage: none
 publicationStatus: published
 rightsStatus: confirmed
 year: '2026'
-sector: Éditorial · Éclairage connecté
-summary: Des parcours par pièce, des guides et un comparateur pour préparer son éclairage LED et connecté.
-role: [Conception web]
-services: [Design web, Contenu]
-featured: true
+sector: Éclairage connecté · Atelier 2D
+summary: Des comparatifs par pièce, un vérificateur de compatibilité et un atelier pour dessiner son éclairage connecté.
+role: [Conception produit, UX/UI, Développement web]
+services: [Design d’interaction, Documentation technique]
 liveUrl: https://modergb.fr/
-capturedAt: '2026-10-09'
+capturedAt: '2026-12-01'
 cover:
-  src: /media/projects/mode-rgb/live.webp
-  alt: Capture de la page d’accueil du site Mode RGB.
+  src: /media/projects/mode-rgb/cover-202612.webp
+  alt: Accueil de Mode RGB avec une scène de salon éclairé et les parcours de choix.
+  width: 1440
+  height: 900
+gallery:
+  - src: /media/projects/mode-rgb/schema.webp
+    alt: Plan du ruban RGB avec l’arrivée secteur, l’alimentation et le contrôleur reliés sur le schéma.
+    caption: Atelier 2D pour préparer un projet d’éclairage.
+    width: 1440
+    height: 900
 theme:
-  name: Éditorial
+  name: Éclairage connecté
   accent: '#b89b83'
   accentContrast: '#111111'
   dark: true
-results: []
 ---
 
-## Le site
+## Partir de la pièce
 
-Mode RGB aborde l’éclairage à partir du salon, de la chambre ou de l’extérieur. Les parcours relient les ambiances aux formats, à l’installation et aux commandes.
+Les parcours commencent par une situation concrète, comme éclairer un bureau ou rétroéclairer une télévision. Ils mènent aux comparatifs et aux références dont les caractéristiques sont documentées.
 
-## Partir de la pièce à éclairer
+## Relier alimentation, commandes et appareils
 
-Choix par usage, guides et comparateur organisent la consultation. Les scènes générées sont présentées sur le site comme des illustrations.
-
-## Explorer le projet
-
-La capture présente la page d’accueil publique au 9 octobre 2026. Le site en ligne permet de consulter les rubriques et le parcours complet. Aucun résultat commercial chiffré n’est revendiqué.
+L’[atelier 2D](https://modergb.fr/outils/schema-eclairage/) permet de placer les composants, de relier leurs ports et de séparer visuellement l’alimentation, les commandes et le réseau. Le bilan signale les informations à vérifier dans les notices et génère la liste du matériel à prévoir. Le projet peut être exporté en SVG ou en JSON.

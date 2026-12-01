@@ -6,32 +6,35 @@ brandUsage: none
 publicationStatus: published
 rightsStatus: confirmed
 year: '2026'
-sector: Éditorial · Objets du quotidien
-summary: Un site éditorial organisé par usages pour explorer des guides et comparatifs d’objets du quotidien.
-role: [Conception web]
-services: [Design web, Contenu]
+sector: Plomberie · Outils interactifs
+summary: Un assistant pour identifier les raccords et un éditeur 2D pour dessiner un circuit de plomberie et lister ses pièces.
+role: [Conception produit, UX/UI, Développement web]
+services: [Design d’interaction, Catalogue technique, Contenu]
 featured: true
-liveUrl: https://www.accordraccord.fr/
-capturedAt: '2026-10-09'
+liveUrl: https://accordraccord.fr/
+capturedAt: '2026-12-01'
 cover:
-  src: /media/projects/accord-raccord/live.webp
-  alt: Capture de la page d’accueil du site Accord Raccord.
+  src: /media/projects/accord-raccord/cover-202612.webp
+  alt: Accord Raccord, avec un établi de plomberie et les accès au catalogue et à l’outil de compatibilité.
+  width: 1440
+  height: 900
+gallery:
+  - src: /media/projects/accord-raccord/schema.webp
+    alt: Éditeur de tuyauterie avec plan quadrillé, pièces à placer et panneau de propriétés.
+    caption: Circuit d’exemple avec lavabo, siphon et évacuation dans l’éditeur 2D.
+    width: 1440
+    height: 900
 theme:
-  name: Éditorial
+  name: Plomberie
   accent: '#b89b83'
   accentContrast: '#111111'
   dark: true
-results: []
 ---
 
-## Le site
+## Partir de la pièce à raccorder
 
-Accord Raccord organise ses guides autour de la lecture, du café, du style et de la tech. La navigation relie ces univers à des contenus pour choisir selon son usage. Un journal complète les guides.
+L’utilisateur peut partir de son installation, chercher une référence précise ou indiquer les deux extrémités qu’il veut relier. L’[assistant de compatibilité](https://accordraccord.fr/outils/compatibilite) met en regard les dimensions, le type de filetage et les informations encore à relever. Le catalogue et les guides donnent accès aux références documentées.
 
-## Choisir selon son quotidien
+## Passer du raccord au circuit
 
-Les univers Lire, Café, Daily, Style et Tech offrent des points de départ distincts. Les guides et l’atelier prolongent la consultation.
-
-## Explorer le projet
-
-La capture présente la page d’accueil publique au 9 octobre 2026. Le site en ligne permet de consulter les rubriques et le parcours complet. Aucun résultat commercial chiffré n’est revendiqué.
+Dans l’[éditeur de tuyauterie](https://accordraccord.fr/outils/schema-tuyauterie), on place des équipements, relie leurs ports et ajoute des cotes. Le schéma, les métrés et la nomenclature peuvent être exportés pour préparer les achats. Le plan est sauvegardé dans le navigateur.

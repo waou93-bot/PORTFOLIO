@@ -28,6 +28,8 @@ export const confidenceSchema = z.enum(['verified', 'reported', 'estimated']);
 export const mediaAssetSchema = z.object({
   src: z.string().regex(/^\//), // chemin public/media/projects/<slug>/...
   alt: z.string().min(1, 'alt requis (accessibilité)'),
+  width: z.number().int().positive().optional(),
+  height: z.number().int().positive().optional(),
   poster: z.string().regex(/^\//).optional(),
   caption: z.string().optional(),
   credit: z.string().optional(),

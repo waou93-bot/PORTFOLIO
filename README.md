@@ -26,7 +26,8 @@ Socle de pilotage du projet, initialise le 2026-08-03T21:38:08.734074+00:00 avec
 ## État actuel
 
 - Stack active : Astro + TypeScript + CSS natif, avec immersion isolée et contenu versionné dans `site/`.
-- Sélection publique : Down Trigger, Héritage 2, Maison Sillon et Vantel ; les concepts sont explicitement étiquetés.
+- Mise à jour locale du 1er décembre 2026 : cinq projets choisis dans le portail et treize fiches dans le catalogue. Le portail présente Accord Raccord, Top Trail, Quel Sauna, Facto+ et Down Trigger.
+- Les fiches ajoutées ou actualisées s’appuient sur les sites publics et leurs outils. Facto+ et le suivi d’affiliation sont présentés avec des données fictives.
 - La validation propriétaire, la recette navigateur, les mesures de performance et la validation finale Astra restent requises avant publication.
 
 ## Prochaine action

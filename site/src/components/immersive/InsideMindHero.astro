@@ -1,7 +1,16 @@
 ---
-import { getPublishedProjects } from '../../lib/content';
-const published = await getPublishedProjects();
-const projects = published.map(p=>({title:p.data.title,meta:p.data.sector,href:`/work/${p.data.slug}/`,src:p.data.cover.src,alt:p.data.cover.alt}));
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+}
+
+const projects = Astro.props.projects.map(({ data }) => ({
+  title: data.title,
+  meta: data.sector,
+  href: `/work/${data.slug}/`,
+  src: data.cover.src,
+}));
 
 const portraitSrc = '/media/identity/nicolas-jez-static-cyan-1024.webp';
 ---

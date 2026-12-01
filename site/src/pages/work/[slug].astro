@@ -22,17 +22,26 @@ const p = project.data;
   ><article class="container section">
     <a class="text-link" href="/work/">Tous les projets</a><header class="case-head">
       <div>
-        <p class="eyebrow">{p.sector} · Site en ligne</p><h1 class="display">{p.title}</h1>
+        <p class="eyebrow">{p.sector}</p><h1 class="display">{p.title}</h1>
       </div><div>
-        <p>{p.summary}</p><a
-          class="btn btn--primary"
-          href={p.liveUrl}
-          target="_blank"
-          rel="noopener noreferrer">Visiter le site<span class="sr-only"> (nouvel onglet)</span></a>
+        <p>{p.summary}</p>
+        <p class="case-role">{p.role.join(' · ')}</p>
+        {p.liveUrl && (
+          <a class="btn btn--primary" href={p.liveUrl} target="_blank" rel="noopener noreferrer">
+            Visiter le site<span class="sr-only"> (nouvel onglet)</span>
+          </a>
+        )}
       </div>
     </header><figure class="case-media">
-      <img src={p.cover.src} alt={p.cover.alt} width={p.slug==='down-trigger'?1151:887} height={p.slug==='down-trigger'?2048:988} fetchpriority="high" />{
-        p.capturedAt && p.slug !== 'down-trigger' && <figcaption>Capture du site public · {p.capturedAt}</figcaption>
+      <img
+        src={p.cover.src}
+        alt={p.cover.alt}
+        width={p.cover.width ?? (p.slug === 'down-trigger' ? 1151 : 887)}
+        height={p.cover.height ?? (p.slug === 'down-trigger' ? 2048 : 988)}
+        fetchpriority="high"
+      />{
+        p.cover.caption ? <figcaption>{p.cover.caption}</figcaption> :
+          (p.capturedAt && p.slug !== 'down-trigger' && <figcaption>Capture du site public · {p.capturedAt}</figcaption>)
       }
     </figure><div class="prose"><Content /></div>{
       p.gallery.length > 0 && (
@@ -44,10 +53,10 @@ const p = project.data;
                 alt={m.alt}
                 loading="lazy"
                 decoding="async"
-                width="1200"
-                height="750"
+                width={m.width ?? 1200}
+                height={m.height ?? 750}
               />
-              <figcaption>{m.caption}</figcaption>
+              {m.caption && <figcaption>{m.caption}</figcaption>}
             </figure>
           ))}
         </div>
@@ -75,9 +84,13 @@ const p = project.data;
   }
   .case-head > div:last-child {
     display: grid;
-    gap: 2rem;
+    gap: 1.25rem;
     justify-items: start;
     color: var(--color-ink-soft);
+  }
+  .case-role {
+    color: var(--color-muted);
+    font-size: 0.875rem;
   }
   figure {
     margin: 0;

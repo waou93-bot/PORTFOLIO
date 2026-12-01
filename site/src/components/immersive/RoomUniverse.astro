@@ -1,31 +1,28 @@
 ---
 import { ROOM_IMAGE } from '../../lib/room-preload';
-import { getPublishedProjects } from '../../lib/content';
-const published = await getPublishedProjects();
+import { getFeaturedProjects } from '../../lib/content';
+const featured = await getFeaturedProjects();
 const positions = [
   [58, 62],
   [81, 35],
   [64, 16],
   [17, 84],
   [20, 49],
-];
-const projects = published.map((p, i) => ({
-  slug: p.data.slug,
-  name: p.data.title,
-  image: p.data.cover.src.replace('/media/projects/', ''),
-  detail: 'Site en ligne',
-  x: positions[i]?.[0] ?? 50,
-  y: positions[i]?.[1] ?? 50,
+] as const;
+const projects = featured.slice(0, positions.length).map(({ data }, i) => ({
+  slug: data.slug,
+  name: data.title,
+  image: `/media/projects/${data.slug}/preview-480.webp`,
+  x: positions[i]![0],
+  y: positions[i]![1],
 }));
 ---
 
 <section class="room" data-room aria-label="L’atelier des projets">
   <header class="room-heading">
-    <a href="/">Retour au portrait</a><h1>Suivez votre <em>curiosité.</em></h1><p>
-      Cinq objets, cinq sites en ligne. <a class="room-other-projects" href="/autres-projets"
-        >Mes autres projets</a
-      >
-    </p>
+    <a class="room-back" href="/">Retour au portrait</a>
+    <h1>Projets choisis</h1>
+    <a class="room-other-projects" href="/work/">Tous les projets</a>
   </header>
   <div class="room-scene">
     <div class="room-art" aria-hidden="true">
@@ -71,11 +68,11 @@ const projects = published.map((p, i) => ({
             <svg class="room-connector" viewBox="0 0 250 60" aria-hidden="true">
               <path d="M 0 59 L 50 1 H 250" pathLength="1" />
             </svg>
-            <a href={`/work/${p.slug}`} class="room-card">
+            <a href={`/work/${p.slug}/`} class="room-card">
               <>
                 <div class="room-preview">
                   <img
-                    src={`/media/projects/${p.image}`}
+                    src={p.image}
                     width="400"
                     height="250"
                     alt=""
@@ -85,7 +82,6 @@ const projects = published.map((p, i) => ({
                 </div>
                 <div class="room-card-copy">
                   <>
-                    <small>{p.detail}</small>
                     <strong>{p.name}</strong>
                     <span>Voir le projet</span>
                   </>
@@ -101,7 +97,7 @@ const projects = published.map((p, i) => ({
     }
   </div>
   <div class="room-controls">
-    <p>Explorez les repères sur les objets.</p><button
+    <button
       data-room-pause
       type="button"
       aria-pressed="false">Mettre les effets en pause</button
@@ -110,8 +106,8 @@ const projects = published.map((p, i) => ({
   <nav class="room-index" aria-label="Accès direct aux projets">
     {
       projects.map((p, i) => (
-        <a href={`/work/${p.slug}`}>
-          <small>0{i + 1}</small> {p.name}
+        <a href={`/work/${p.slug}/`}>
+          <small aria-hidden="true">0{i + 1}</small> {p.name}
         </a>
       ))
     }
@@ -143,7 +139,7 @@ const projects = published.map((p, i) => ({
     gap: 18px 32px;
     align-items: end;
   }
-  .room-heading > a {
+  .room-back {
     grid-column: 1/-1;
     font-size: 12px;
     color: #bcbcc4;
@@ -157,19 +153,11 @@ const projects = published.map((p, i) => ({
     line-height: 1.05;
     margin: 0;
   }
-  .room-heading h1 em {
-    color: var(--room-accent);
-  }
-  .room-heading p {
-    margin: 0;
+  .room-other-projects {
     font-size: 13px;
-    line-height: 1.7;
-    color: #bcbcc4;
-    max-width: 30ch;
-  }
-  .room-heading p a {
-    color: #f4f0e9;
-    display: block;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+    width: fit-content;
   }
   .room-scene {
     position: relative;
@@ -315,10 +303,6 @@ const projects = published.map((p, i) => ({
     gap: 8px;
     padding: 16px;
   }
-  .room-card small {
-    color: #aeb3be;
-    font-size: 11px;
-  }
   .room-card strong {
     font-size: 21px;
     font-weight: 500;
@@ -417,13 +401,10 @@ const projects = published.map((p, i) => ({
     padding: 20px 5vw;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     gap: 20px;
     font-size: 13px;
     color: #bcbcc4;
-  }
-  .room-controls p {
-    margin: 0;
   }
   .room-controls button {
     background: none;
@@ -484,9 +465,6 @@ const projects = published.map((p, i) => ({
     .room-heading {
       grid-template-columns: 1fr;
       padding: 28px 6vw;
-    }
-    .room-heading p {
-      max-width: none;
     }
     .room-scene {
       margin-bottom: 24px;

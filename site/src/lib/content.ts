@@ -2,7 +2,23 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import { site } from '../config/site';
 
 const PUBLISHED = 'published';
-const projectOrder = ['association-bee', 'accord-raccord', 'mode-rgb', 'pas-du-jour', 'down-trigger'];
+const projectOrder = [
+  'accord-raccord',
+  'top-trail',
+  'quel-sauna',
+  'facto-plus',
+  'down-trigger',
+  'quel-robot-menager',
+  'mode-rgb',
+  'suivi-affiliation',
+  'pas-du-jour',
+  'mobilite-bebe',
+  'quel-accessoire',
+  'ma-maison-humide',
+  'association-bee',
+];
+
+const projectRanks = new Map(projectOrder.map((slug, index) => [slug, index]));
 
 /**
  * Projets visibles publiquement : statut published.
@@ -15,7 +31,9 @@ export async function getPublishedProjects() {
     .filter((p: CollectionEntry<'projects'>) => p.data.publicationStatus === PUBLISHED && ['confirmed', 'not-required'].includes(p.data.rightsStatus))
     .sort(
       (a: CollectionEntry<'projects'>, b: CollectionEntry<'projects'>) =>
-        projectOrder.indexOf(a.data.slug) - projectOrder.indexOf(b.data.slug),
+        (projectRanks.get(a.data.slug) ?? projectOrder.length) -
+          (projectRanks.get(b.data.slug) ?? projectOrder.length) ||
+        a.data.title.localeCompare(b.data.title, 'fr'),
     );
 }
 

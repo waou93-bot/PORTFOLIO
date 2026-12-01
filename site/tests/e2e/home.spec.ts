@@ -27,8 +27,15 @@ test.describe('Accueil', () => {
     await expect(page).toHaveURL(/\/contact/);
   });
 
-  test('conserve les quatre accès projet dans le hero interactif', async ({ page }) => {
+  test('conserve cinq projets dans le portail et un accès au catalogue complet', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
-    await expect(page.locator('[data-flip-projects] a')).toHaveCount(4);
+    await page.getByRole('button', { name: 'Voir mon univers' }).click();
+    await expect(page.getByRole('heading', { name: 'Projets choisis' })).toBeVisible();
+    const projects = page.getByRole('navigation', { name: 'Accès direct aux projets' });
+    await expect(projects.getByRole('link')).toHaveCount(5);
+    await expect(projects.getByRole('link', { name: 'Top Trail' })).toHaveAttribute('href', '/work/top-trail/');
+    await page.getByRole('link', { name: 'Tous les projets' }).click();
+    await expect(page).toHaveURL(/\/work\/$/);
   });
 });

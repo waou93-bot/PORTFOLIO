@@ -1,49 +1,41 @@
 ---
-import { getPublishedProjects } from '../lib/content';
-const projects = await getPublishedProjects();
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+}
+
+const { projects } = Astro.props;
 ---
 
 <div class="project-selection">
   {
-    projects.map((p, i) => (
+    projects.map(({ data: project }) => (
       <article class="project-row">
-        <>
-          <a
-            class="project-image"
-            href={`/work/${p.data.slug}/`}
-            aria-label={`Découvrir ${p.data.title}`}
-          >
-            <img
-              src={`/media/projects/${p.data.slug}/preview-960.webp`}
-              srcset={`/media/projects/${p.data.slug}/preview-480.webp 480w, /media/projects/${p.data.slug}/preview-960.webp 960w`}
-              sizes="(max-width: 48rem) 90vw, 55vw"
-              alt={p.data.cover.alt}
-              width="1200"
-              height="750"
-              loading="lazy"
-              decoding="async"
-            />
-          </a>
-          <div class="project-copy">
-            <>
-              <p class="eyebrow">
-                {String(i + 1).padStart(2, '0')} · {p.data.sector}
-              </p>
-              <h3 class="display">
-                <a href={`/work/${p.data.slug}/`}>{p.data.title}</a>
-              </h3>
-              <p>{p.data.summary}</p>
-              <div class="project-links">
-                <>
-                  <a href={`/work/${p.data.slug}/`}>Découvrir le projet</a>
-                  <a href={p.data.liveUrl} target="_blank" rel="noopener noreferrer">
-                    Visiter le site<span class="sr-only"> (nouvel onglet)</span>
-                  </a>
-                </>
-              </div>
-            </>
-          </div>
-        </>
+        <a class="project-image" href={`/work/${project.slug}/`} aria-label={`Découvrir ${project.title}`} tabindex="-1">
+          <img
+            src={`/media/projects/${project.slug}/preview-960.webp`}
+            srcset={`/media/projects/${project.slug}/preview-480.webp 480w, /media/projects/${project.slug}/preview-960.webp 960w`}
+            sizes="(max-width: 48rem) 90vw, 55vw"
+            alt=""
+            width="960"
+            height="600"
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+        <div class="project-copy">
+          <p class="eyebrow">{project.sector}</p>
+          <h2 class="display"><a href={`/work/${project.slug}/`}>{project.title}</a></h2>
+          <p>{project.summary}</p>
+          {project.liveUrl && (
+            <div class="project-links">
+              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                Visiter le site<span class="sr-only"> {project.title} (nouvel onglet)</span>
+              </a>
+            </div>
+          )}
+        </div>
       </article>
     ))
   }
@@ -76,7 +68,7 @@ const projects = await getPublishedProjects();
     display: grid;
     gap: 1.4rem;
   }
-  .project-copy h3 {
+  .project-copy h2 {
     font-size: clamp(2rem, 3vw, 3.4rem);
   }
   .project-copy > p:not(.eyebrow) {
